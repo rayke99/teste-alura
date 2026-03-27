@@ -1,0 +1,352 @@
+/* Reset e variáveis globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --netflix-black: #141414;
+    --netflix-red: #e50914;
+    --netflix-gray: #564d4d;
+    --text-white: #ffffff;
+    --text-secondary: #b3b3b3;
+}
+
+/* Tipografia */
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--netflix-black);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Main */
+main {
+    width: 100%;
+    max-width: 1000px;
+    padding: 2rem;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: capitalize;
+}
+
+header h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--netflix-red);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* Container de perfis */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0;
+    justify-items: center;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+/* Perfil */
+.profile {
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    position: relative;
+}
+
+.profile:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+.profile:focus-visible {
+    outline: 3px solid var(--netflix-red);
+    outline-offset: 8px;
+    border-radius: 4px;
+}
+
+/* Figure e Image */
+figure {
+    margin: 0;
+    position: relative;
+}
+
+.profile img {
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    transition: box-shadow 0.3s ease;
+}
+
+.profile:hover img {
+    box-shadow: 0 10px 34px rgba(229, 9, 20, 0.5);
+}
+
+/* Figcaption */
+figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--text-white);
+    transition: color 0.3s ease;
+}
+
+.profile:hover figcaption {
+    color: var(--netflix-red);
+}
+
+/* Classe sr-only para acessibilidade */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Animações */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        gap: 0;
+    }
+
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0;
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px;
+    }
+
+    figcaption {
+        font-size: 1rem;
+    }
+}
+
+/* Estilos para páginas de perfil individual */
+/* Header com botão voltar */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--netflix-red);
+}
+
+header h1 {
+    flex: 1;
+    margin: 0;
+}
+
+header h1::after {
+    display: none;
+}
+
+header a {
+    color: var(--netflix-red);
+    text-decoration: none;
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--netflix-red);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-left: 2rem;
+}
+
+header a:hover {
+    background-color: var(--netflix-red);
+    color: var(--text-white);
+    transform: scale(1.05);
+}
+
+header a:focus {
+    outline: 2px solid var(--text-white);
+    outline-offset: 2px;
+}
+
+/* Conteúdo principal */
+.content {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.content p {
+    margin: auto;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+/* Grid de conteúdo (filmes/séries) */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.movie-card {
+    background: linear-gradient(135deg, var(--netflix-gray) 0%, #2a2a2a 100%);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    position: relative;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-white);
+    text-align: center;
+    padding: 1rem;
+}
+
+.movie-card:hover {
+    transform: scale(1.05) translateY(-10px);
+    box-shadow: 0 12px 34px rgba(229, 9, 20, 0.5);
+}
+
+.movie-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(229, 9, 20, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.movie-card:hover::before {
+    opacity: 1;
+}
+
+/* Responsividade para páginas de perfil */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        margin-bottom: 1rem;
+    }
+
+    header a {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .movie-card {
+        height: 220px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.75rem;
+    }
+
+    header a {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .movie-card {
+        height: 180px;
+        font-size: 0.875rem;
+    }
+
+    .content p {
+        font-size: 1.125rem;
+    }
+}
